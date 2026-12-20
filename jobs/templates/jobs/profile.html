@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My profile</h1>
+<form class="card" method="post">{% csrf_token %}
+  {% for field in form %}
+  <p>{{ field.label_tag }} {{ field }}
+    {% if field.help_text %}<span class="helptext">{{ field.help_text }}</span>{% endif %}
+    {{ field.errors }}</p>
+  {% endfor %}
+  <button class="btn" type="submit">Save profile</button>
+</form>
+{% endblock %}

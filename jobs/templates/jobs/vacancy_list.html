@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Internships and entry-level jobs for CS students</h1>
+
+<form class="card filters" method="get">
+  <div><label for="q">Search</label><input type="text" id="q" name="q" value="{{ q }}" placeholder="Title, company, words"></div>
+  <div><label for="kind">Type</label>
+    <select id="kind" name="kind"><option value="">All</option>
+    {% for value, label in kinds %}<option value="{{ value }}" {% if kind == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select></div>
+  <div><label for="skill">Skill</label><input type="text" id="skill" name="skill" value="{{ skill }}" placeholder="Python"></div>
+  <div><label><input type="checkbox" name="novices" value="1" {% if novices %}checked{% endif %}> Open to novices</label>
+       <label><input type="checkbox" name="verified" value="1" {% if verified %}checked{% endif %}> Verified only</label></div>
+  <div><button class="btn" type="submit">Search</button> <a class="btn alt" href="{% url 'vacancy_list' %}">Reset</a></div>
+</form>
+
+<p class="meta">{{ items|length }} vacanc{{ items|length|pluralize:"y,ies" }} found.</p>
+
+{% for item in items %}
+{% with v=item.v %}
+<div class="card">
+  <h2><a href="{% url 'vacancy_detail' v.pk %}">{{ v.title }}</a></h2>
+  <div class="meta">{{ v.company }} · {{ v.location }} · posted {{ v.posted_date }}{% if v.deadline %} · deadline {{ v.deadline }}{% endif %}</div>
+  <div>
+    <span class="tag">{{ v.get_kind_display }}</span>
+    {% if v.open_to_novices %}<span class="tag">Open to novices</span>{% endif %}
+    {% if v.verified %}<span class="tag ok">Verified</span>{% endif %}
+    {% if v.is_demo %}<span class="tag demo">Demo record</span>{% endif %}
+    {% if item.match is not None %}<span class="tag ok">Skill match {{ item.match }}%</span>{% endif %}
+    {% if item.saved %}<span class="tag">Saved</span>{% endif %}
+  </div>
+  <div class="meta">{% if v.skills %}Skills: {{ v.skills }}{% endif %}</div>
+  <p><a class="btn alt" href="{% url 'vacancy_detail' v.pk %}">Details</a>
+     <a class="btn" href="{{ v.source_url }}" target="_blank" rel="noopener noreferrer">Original ad</a></p>
+</div>
+{% endwith %}
+{% empty %}
+<div class="card">No vacancies match these filters.</div>
+{% endfor %}
+{% endblock %}

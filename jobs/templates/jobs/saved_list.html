@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Saved vacancies</h1>
+{% for s in saved %}
+<div class="card">
+  <h2><a href="{% url 'vacancy_detail' s.vacancy.pk %}">{{ s.vacancy.title }}</a></h2>
+  <div class="meta">{{ s.vacancy.company }}{% if s.vacancy.deadline %} · deadline {{ s.vacancy.deadline }}{% endif %}</div>
+  <p><a class="btn" href="{{ s.vacancy.source_url }}" target="_blank" rel="noopener noreferrer">Original ad</a></p>
+</div>
+{% empty %}
+<div class="card">Nothing saved yet. Open a vacancy and press "Save vacancy".</div>
+{% endfor %}
+{% endblock %}
