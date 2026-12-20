@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Saved vacancies</h1>
+<h1>My saved vacancies</h1>
 {% for s in saved %}
 <div class="card">
   <h2><a href="{% url 'vacancy_detail' s.vacancy.pk %}">{{ s.vacancy.title }}</a></h2>
