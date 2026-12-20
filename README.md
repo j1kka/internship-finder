@@ -50,3 +50,5 @@ and install the driver: `pip install psycopg[binary]`. Then run `python manage.p
 ## Before real use
 
 Set `DEBUG=0`, a long random `SECRET_KEY` and `ALLOWED_HOSTS` in the environment.
+Contact: zhyldyz.kanatbekova@alatoo.edu.kg
+
